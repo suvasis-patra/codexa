@@ -4,7 +4,10 @@ import chalk from "chalk";
 import dotenv from "dotenv";
 import figlet from "figlet";
 import { Command } from "commander";
+
+import { whoAmI } from "./commands/auth/me.js";
 import { login } from "./commands/auth/login.js";
+import { logout } from "./commands/auth/logout.js";
 
 dotenv.config();
 
@@ -26,7 +29,9 @@ async function main() {
   program
     .version("0.0.1")
     .description("codexa CLI - A cli based AI tool")
-    .addCommand(login);
+    .addCommand(login)
+    .addCommand(logout)
+    .addCommand(whoAmI);
 
   program.action(() => program.help());
 
