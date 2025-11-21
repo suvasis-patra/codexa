@@ -27,6 +27,11 @@ app.get("/health", (_, res) => {
   res.send("ok");
 });
 
+app.get("/device", (req, res) => {
+  const { user_code } = req.query;
+  res.redirect(`http://localhost:3000/device?user_code=${user_code}`);
+});
+
 app.listen(PORT, () =>
   console.log(`server started at port ${process.env.PORT}`)
 );
