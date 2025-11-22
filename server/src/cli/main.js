@@ -8,6 +8,7 @@ import { Command } from "commander";
 import { whoAmI } from "./commands/auth/me.js";
 import { login } from "./commands/auth/login.js";
 import { logout } from "./commands/auth/logout.js";
+import { wakeUp } from "./commands/ai/wakeUp.js";
 
 dotenv.config();
 
@@ -31,7 +32,8 @@ async function main() {
     .description("codexa CLI - A cli based AI tool")
     .addCommand(login)
     .addCommand(logout)
-    .addCommand(whoAmI);
+    .addCommand(whoAmI)
+    .addCommand(wakeUp);
 
   program.action(() => program.help());
 

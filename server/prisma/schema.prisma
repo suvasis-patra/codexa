@@ -10,7 +10,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model Test {
@@ -28,6 +27,7 @@ model User {
   updatedAt     DateTime  @default(now()) @updatedAt
   sessions      Session[]
   accounts      Account[]
+  conversations Conversation[]
 
   @@unique([email])
   @@map("user")
@@ -91,4 +91,31 @@ model DeviceCode {
   scope           String?
 
   @@map("deviceCode")
+}
+
+model Conversation{
+  id String @id @default(cuid())
+  userId String
+  messages Message[]
+  title String
+  mode String @default("chat")
+
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  user User @relation(fields: [userId],references: [id])
+}
+
+model Message{
+  id String @id @default(cuid())
+  conversationId String
+  content String
+  role String
+
+  createdAt DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId],references: [id])
+
+  @@index([conversationId])
 }
