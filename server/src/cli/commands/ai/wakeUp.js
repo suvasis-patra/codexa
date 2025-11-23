@@ -6,6 +6,7 @@ import { intro, select } from "@clack/prompts";
 import prisma from "../../../api/lib/db.js";
 import { getStoredToken } from "../auth/token.js";
 import { startChat } from "../../chat/chatWithAI.js";
+import { startToolChat } from "../../chat/toolCallAI.js";
 import { CODEXA_CLI_MODES, MODE_VALUES } from "../../utils/constants.js";
 
 export async function wakeUpAction() {
@@ -45,7 +46,7 @@ export async function wakeUpAction() {
       startChat(MODE_VALUES.CHAT);
       break;
     case MODE_VALUES.TOOL:
-      console.log("Tool calling selected");
+      startToolChat();
       break;
     case MODE_VALUES.AGENT:
       console.log("Agent is selected");

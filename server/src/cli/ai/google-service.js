@@ -1,5 +1,5 @@
+import { streamText } from "ai";
 import { google } from "@ai-sdk/google";
-import { convertToModelMessages, streamText } from "ai";
 
 import { googleConfig } from "../../config/config.google.js";
 
@@ -23,7 +23,13 @@ export class AIService {
       const streamingConfig = {
         model: this.model,
         messages: messages,
+        temperature: googleConfig.temperature,
+        maxTokens: googleConfig.maxTokens,
       };
+      if (tools && Object.keys(tools).length > 0) {
+        (streamingConfig.tools = tools), (streamText.maxSteps = 5);
+        console.log(`[DEBUG] Tools enabled: ${Object.keys(tools).join(",")}`);
+      }
       const result = streamText(streamingConfig);
       let fullResponse = "";
       for await (const chunk of result.textStream) {
@@ -32,11 +38,33 @@ export class AIService {
           onChunk(chunk);
         }
       }
-      const fullResult = result;
+      const fullResult = await result;
+
+      const toolCalls = [];
+      const toolResults = [];
+      if (fullResult.steps && Array.isArray(fullResult.steps)) {
+        for (const step of fullResult.steps) {
+          if (step.toolCalls && step.toolCalls.length > 0) {
+            for (const toolCall of step.toolCalls) {
+              toolCalls.push(toolCall);
+              if (onToolCall) {
+                onToolCall(toolCall);
+              }
+            }
+          }
+
+          if (step.toolResults && step.toolResults.length > 0) {
+            toolResults.push(...step.toolResults);
+          }
+        }
+      }
       return {
         content: fullResponse,
         finishResponse: fullResult.finishReason,
         usage: fullResult.usage,
+        toolCalls,
+        toolResults,
+        steps: fullResult.steps,
       };
     } catch (error) {
       console.log(error);
