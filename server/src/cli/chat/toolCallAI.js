@@ -1,5 +1,6 @@
 import chalk from "chalk";
 import boxen from "boxen";
+import { marked } from "marked";
 import yoctoSpinner from "yocto-spinner";
 import { cancel, intro, isCancel, multiselect, text } from "@clack/prompts";
 
@@ -8,7 +9,6 @@ import { getUserInformation } from "../utils/user.js";
 import { CODEX_CLI_TOOLS } from "../utils/constants.js";
 import { ChatService } from "../services/chat.service.js";
 import { enableTools, getEnabledToolNames } from "../../config/tool.config.js";
-import { marked } from "marked";
 
 const aiService = new AIService();
 const chatService = new ChatService();

@@ -1,5 +1,6 @@
-import { streamText } from "ai";
+import chalk from "chalk";
 import { google } from "@ai-sdk/google";
+import { generateObject, streamText } from "ai";
 
 import { googleConfig } from "../../config/config.google.js";
 
@@ -84,5 +85,26 @@ export class AIService {
       fullResponse += chunk;
     });
     return fullResponse;
+  }
+
+  /**
+   * @param {Object} schema
+   * @param {string} prompt
+   * @return {Promise<Object>}
+   */
+  async generateStructuredOutput(schema, prompt) {
+    try {
+      const result = await generateObject({
+        model: this.model,
+        schema: schema,
+        prompt: prompt,
+      });
+      return result.object;
+    } catch (error) {
+      console.log(
+        chalk.red("AI structured output generation failed", error.message)
+      );
+      throw error;
+    }
   }
 }

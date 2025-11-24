@@ -8,6 +8,7 @@ import { getStoredToken } from "../auth/token.js";
 import { startChat } from "../../chat/chatWithAI.js";
 import { startToolChat } from "../../chat/toolCallAI.js";
 import { CODEXA_CLI_MODES, MODE_VALUES } from "../../utils/constants.js";
+import { startAgentChat } from "../../chat/chatWithAgent.js";
 
 export async function wakeUpAction() {
   intro("🔎 Codexa — wake up");
@@ -50,6 +51,7 @@ export async function wakeUpAction() {
       break;
     case MODE_VALUES.AGENT:
       console.log("Agent is selected");
+      startAgentChat();
       break;
   }
 }

@@ -56,3 +56,25 @@ export const CODEX_CLI_TOOLS = [
     enabled: false,
   },
 ];
+
+export const applicationPrompt = (description) => {
+  return `Create a complete, production-ready application for: ${description}
+
+CRITICAL REQUIREMENTS:
+1. Generate ALL files needed for the application to run
+2. Include package.json with ALL dependencies and correct versions (if needed)
+3. Include README.md with setup instructions
+4. Include configuration files (.gitignore, etc.) if needed
+5. Write clean, well-commented, production-ready code
+6. Include error handling and input validation
+7. Use modern JavaScript/TypeScript best practices
+8. Make sure all imports and paths are correct
+9. NO PLACEHOLDERS - everything must be complete and working
+10. For simple HTML/CSS/JS projects, you can skip package.json if not needed
+
+Provide:
+- A meaningful kebab-case folder name
+- All necessary files with complete content
+- Setup commands (for example: cd folder, npm install, npm run dev OR just open index.html)
+- Make it visually appealing and functional`;
+};
